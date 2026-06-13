@@ -29,6 +29,12 @@ export const DASHBOARD_SIDEBAR_LINKS = [
 		path: '/ChangePassword',
 		icon: <HiOutlineLockClosed />
 	},
+	{
+		key: 'ClientHomePage',
+		label: 'All users',
+		path: '/clienthomepage',
+		icon: <HiOutlineViewGrid />
+	},
 	
 ]
 

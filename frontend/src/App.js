@@ -10,6 +10,7 @@ import Home from './Pages/Home';
 import UserProfile from './Pages/UserProfile';
 import Profile from './Pages/Profile';
 import Layout from './Component/Shared/Layout';  // HOME
+import ClientHomepage from './Pages/ClientHomepage';
 
 const App = () => {
   return (
@@ -25,6 +26,7 @@ const App = () => {
           </Route>
           <Route path="/Login" element={<Login />} />
           <Route path="/Register" element={<Register />} />
+          <Route path="/clienthomepage" element={<ClientHomepage />} />
         </Routes>
       </BrowserRouter>
     </div>
