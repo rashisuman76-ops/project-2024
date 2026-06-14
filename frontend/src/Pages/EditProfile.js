@@ -1,33 +1,39 @@
-import React, { useState } from 'react';
+import React, { useState,useEffect } from 'react';
 import User from '../Images/User.png';
 import profilebg from '../Images/profilebg.jpg';
 import '../App.css'
+import { useParams } from 'react-router-dom';
 import { FaUser, FaEnvelope, FaLock, FaPhone, FaCalendarAlt, FaBuilding, FaIdCard, FaVenusMars } from 'react-icons/fa';
+import {useLocation} from 'react-router-dom';
+import axios from "axios"
+import Cookies from 'js-cookie';
 
 export default function EditProfile() {
-
-  const [UserData, setUserData] = useState({
-    FirstName: "John",
-    LastName: "John",
-    email: "john.doe@example.com",
-    collegeRegNo: "123456",
-    company: "ABC Corp",
-    batchYear: "2018",
-    phoneNumber: "1234567890",
-    gender: "Male",
-    dob: "1990-01-01",
-    // Add other fields as needed
-  });
-
+  // const {userid}= useParams()
+  const [UserData,setUserData]= useState([]);
+  const storedToken = Cookies.get('user-jwt-token');
+  const userid = Cookies.get('userid');
+  console.log(userid + "from param");
+  // const state = {token: storedToken, profile : {_id: storedUserId} }
+  console.log("userid editing",userid);
+  useEffect(()=>{
+      axios.get(`https://connect-hub-r42b.onrender.com/api/v1//user/${userid}`).then((res)=>{
+          setUserData(res.data);
+      }).catch((err)=>{
+        console.log("error in dashboard",err.message);
+      })
+  },[userid])
 
   const handleUpdate = () => {
-   const newUserData = {
-      ...UserData
-    };
-    setUserData(newUserData);
-    console.log(UserData);
-    
-    // yaha pr api call se newuserdata ko data ko database me store !!
+      axios.put(`https://connect-hub-r42b.onrender.com/api/v1/user/${userid}`, UserData)
+      .then((res) => {
+        console.log("Update successful");
+        console.log(res.data);
+        setUserData(res.data);
+      })
+      .catch((err) => {
+        console.error("Update failed", err.message);
+      });
   };
 
   return (
@@ -76,7 +82,7 @@ export default function EditProfile() {
         <div className='flex flex-col gap-0 w-[100px]'>
         <p className='font-bold'>Reg no.</p>
         <input type="text" name='regNo' id='regNo' autoComplete='off' placeholder='Registration Number'
-            value={UserData.collegeRegNo}
+            value={UserData.collegeRegno}
             onChange={(e)=>setUserData({ ...UserData, collegeRegNo: e.target.value })}
             className='border border-black rounded-md p-2 
             focus:outline-none focus:border-black-500 w-[400px] h-[40px] mt-2' />

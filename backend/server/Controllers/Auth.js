@@ -271,7 +271,29 @@ exports.login = async (req, res) => {
             });
         }
     } catch (error) {
-        console.log(error);
+        console.log(error.response.data.message);
+        return res.status(500).json({
+            success: false,
+            message: 'Login Failure',
+        });
+    }
+};
+
+
+
+
+// logout
+exports.logout = async (req, res) => {
+    try {      
+        // Clear the cookie containing the JWT token
+        res.clearCookie("babbarCookie");
+
+        return res.status(200).json({
+            success: true,
+            message: 'User Logged out successfully',
+        });
+    } catch(error) {
+        console.error(error);
         return res.status(500).json({
             success: false,
             message: 'Login Failure',
