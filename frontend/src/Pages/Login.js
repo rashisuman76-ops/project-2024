@@ -1,7 +1,9 @@
-import React, { useEffect, useState } from "react";
-import Logo from "../Images/Logo.jpg";
-import codeimg from "../Images/logimg.jpg";
-import { NavLink, useNavigate } from "react-router-dom";
+import React from 'react';
+import Logo from '../Images/Logo.jpg';
+import loginimg from '../Images/loginimg.jpg';
+import logimg from '../Images/logimg.jpg';
+import { NavLink } from 'react-router-dom';
+import { useState } from 'react';
 import axios from "axios";
 // import { toast } from "react-toastify";
 import { useToast } from "@chakra-ui/react";
@@ -9,69 +11,7 @@ import "react-toastify/dist/ReactToastify.css";
 import Cookies from 'js-cookie';
 const Login = () => {
 
-  const navigate = useNavigate();
-  const toast = useToast();
-
-
-  const [token, setToken_] = useState(localStorage.getItem("user-jwt-token"));
-  const [userid, setUserId_] = useState(localStorage.getItem("userid"));
-
-  const setToken = (tkn) => {
-    localStorage.setItem("user-jwt-token", tkn);
-    setToken_(token);
-  };
-  const setUserId = (usrid) => {
-    localStorage.setItem("userid", usrid);
-    setUserId_(usrid);
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    const data = new FormData(e.target);
-    const userData = {
-      email: data.get("email"),
-      password: data.get("password"),
-    };
-
-    try {
-      const response = await axios.post(
-         `https://connect-hub-r42b.onrender.com/api/v1/login`,
-          //"http://localhost:4000/api/v1/login",
-        userData
-      );
-      if (response.data.success) {
-        setUserId(response.data.user._id)
-        setToken(response.data.token)
-        const { token, user } = response.data;
-        Cookies.set('user-jwt-token', token, { expires: 7 }); // Store token in cookies with expiry
-        Cookies.set('userid', user._id, { expires: 7 }); 
-        console.log("hi" +response.data.user._id);
-        navigate("/ClientHomepage", { state: { profile: response.data.user } });
-      }
-    } catch (err) {
-      if (err.response && err.response.status === 403) {
-        //toast.error("Incorrect email or password");
-        toast({
-          title: "Error",
-          description: "Incorrect Password.",
-          status: "error",
-          duration: 5000,
-          isClosable: true,
-          position: "top-left",
-        });
-      } else {
-        toast({
-          title: "Error",
-          description: "Incorrect Email.",
-          status: "error",
-          duration: 5000,
-          isClosable: true,
-          position: "top-left",
-        });
-      }
-    }
-  };
-
+  
   return (
     <section className="flex flex-col md:flex-row overflow-hidden p-4 md:items-center md:justify-center">
       <div className="flex flex-col gap-8">
@@ -97,9 +37,26 @@ const Login = () => {
                 id="email"
                 autoComplete="off"
                 placeholder="Email"
+    <div>
+      <section className='flex flex-col md:flex-row overflow-hidden'>
+        <div className="flex flex-col gap-4 md:w-1/2">
+          <div className="flex flex-row gap-6 md:gap-12 mt-6 ml-6">
+            <img src={Logo} alt="Logo" className="h-24" />
+            <h1 className='text-4xl font-bold mt-4 md:drop-shadow-lg'>Welcome Back :)</h1>
+          </div>
+          <p className='ml-6 md:ml-10 mt-6'>To keep connected with us please login with your personal information
+            by username and password.
+          </p>
+          <form className="md:ml-6">
+            <div className='flex flex-row gap-6 mt-9 md:ml-10'>
+              <label htmlFor='email' className='text-3xl md:text-4xl'><i class="zmdi zmdi-account"></i></label>
+              <input type="email" name='email' id='email' autoComplete='off' placeholder='USERNAME'
+                // value={email} onChange={(e)=>setEmail(e.target.value)}
                 required
                 className="text-black border rounded-xl border-b border-gray-500 shadow-md outline-none focus:outline-none w-full h-12 md:h-14 placeholder-black text-base md:text-xl font-bold pl-2 md:pl-4"
               />
+                className='text-black border rounded-xl border-b border-gray-500 shadow-md outline-none focus:outline-none items-center
+                justify-center w-full md:w-[80%] h-14 placeholder-black text-black font-bold pl-4' />
             </div>
             <div className="flex flex-row items-center">
               <label htmlFor="password" className="text-xl md:text-4xl">
@@ -111,36 +68,33 @@ const Login = () => {
                 id="password"
                 autoComplete="off"
                 placeholder="Password"
+
+            <div className='flex flex-row gap-6 mt-8 md:ml-10'>
+              <label htmlFor='password' className='text-3xl md:text-4xl'><i class="zmdi zmdi-lock"></i></label>
+              <input type="password" name='password' id='password' autoComplete='off' placeholder='PASSWORD'
+                //  value={password} onChange={(e)=>setPassword(e.target.value)}
                 required
                 className="text-black border rounded-xl border-b border-gray-500 shadow-md outline-none focus:outline-none w-full h-12 md:h-14 placeholder-black text-base md:text-xl font-bold pl-2 md:pl-4"
               />
+                className='text-black border rounded-xl border-b border-gray-500 shadow-md outline-none focus:outline-none items-center
+                justify-center w-full md:w-[80%] h-14 placeholder-black text-black font-bold pl-4' />
             </div>
-          </div>
-          <div className="flex flex-col gap-2 justify-center items-center md:justify-start md:items-start">
-            <p className=" text-gray-600 py-4">
-              Click here to reset your password?{" "}
-              <NavLink
-                to="/login"
-                className="text-blue-500 hover:text-blue-700 ml-2 underline"
-              >
-                Forget password
-              </NavLink>
-            </p>
-            <button
-              type="submit"
-              className="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded "
-            >
-              Login
-            </button>
-          </div>
-        </form>
-      </div>
-      <img
-        src={codeimg}
-        alt="Logo"
-        className="hidden md:block md:w-1/2 h-auto"
-      />
-    </section>
+
+            <div className="SignIn-link items-center justify-center pt-4 ml-[12.5rem] md:ml-0 mt-6">
+              <p className="text-[#000]"> <NavLink to='' className="signUpBtn-link text-[#4b4242] 
+                    font-semibold hover:underline ml-2 ">Forgot Password?</NavLink>
+              </p>
+            </div>
+
+            {/* Submit Button */}
+            <button type="submit" className="relative w-[200px] h-[50px] ml-10 bg-blue-500 text-[16px] text-black hover:bg-blue-900 ml-[5rem] md:ml-24
+                text-[#fff] cursor-pointer rounded-3xl mt-20 border border-black">Login In</button>
+
+          </form>
+        </div>
+        <img src={logimg} alt="Logo" className="w-full md:w-[50%]" />
+      </section>
+    </div>
   );
 };
 

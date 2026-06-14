@@ -27,33 +27,22 @@ const App = () => {
 
 
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-
-        {/* Chat Route */}
-        <Route path="/chat/:userid" element={<Chat />} />
-        {/* Dashboard Route */}
-        <Route path="/dashboard/:userid" element={<Layout />}>
-          <Route path="user/:userid" element={<Dashboard />} />
-          <Route path="ChangePassword/:userid" element={<ChangePassword />} />
-          <Route path="Profile/:userid" element={<Profile />} />
-          <Route path="EditProfile/:userid" element={<EditProfile />} />
-        </Route>
-
-        <Route path="/ClientHomepage" element={<ClientHomepage />} />
-        <Route path="/Home" element={<Home />} />
-        <Route path="/Login" element={<Login />} />
-        <Route path="/Register" element={<Register />} />
-        <Route path="/About" element={<About />} />
-        <Route path="/Gallery" element={<Gallery />} />
-        <Route path="/Contact" element={<Contact />} />
-        <Route path="/Otppg" element={<Otppg />} />
-        <Route path="/VerifyOtp" element={<VerifyOtp />} />
-        <Route path="/Vision" element={<Vision />} />
-        <Route path="/ViewDetails/:userid" element={<ViewDetails />} />
-      </Routes>
-    </BrowserRouter>
+    <div>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Layout />}>
+            <Route index element={<Dashboard />} />
+            <Route path="/Profile" element={<Profile />} />
+            <Route path="/EditProfile" element={<EditProfile />} />
+            <Route path="/ChangePassword" element={<ChangePassword />} />
+            
+          </Route>
+          <Route path="/Login" element={<Login />} />
+          <Route path="/Register" element={<Register />} />
+          <Route path="/clienthomepage" element={<ClientHomepage />} />
+        </Routes>
+      </BrowserRouter>
+    </div>
   );
 };
 

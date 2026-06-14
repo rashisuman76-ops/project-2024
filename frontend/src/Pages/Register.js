@@ -4,6 +4,7 @@ import { useNavigate, NavLink, useLocation } from "react-router-dom";
 import Logo from "../Images/Logo.jpg";
 import RegisterSide from "../Images/RegisterSide.jpg";
 import axios from "axios";
+import '../App.css';
 
 
 const Register = ({}) => {
@@ -23,7 +24,7 @@ const Register = ({}) => {
     setBatchYear(e.target.value);
     // If current year is filled, disable company field
     if (parseInt(e.target.value) === currentYear) {
-      setCompany("");
+      setCompany('');
     }
   };
   

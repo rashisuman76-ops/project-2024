@@ -6,7 +6,7 @@ const User = require("../models/User");
 const CommonUsers = require('../models/CommonUsers');
 const jwt = require("jsonwebtoken");
 const otpDB = require('../models/OTP');
-const group = require("../models/GroupModel")
+
 const { options } = require("../routes/user");
 require("dotenv").config();
 
@@ -15,7 +15,6 @@ require("dotenv").config();
 exports.sendOTP = async (req, res) =>  {
     console.log(req.body);
     try {
-
         //fetch email from request ki body
         const {email} = req.body;
 
@@ -67,7 +66,7 @@ exports.sendOTP = async (req, res) =>  {
             message:'OTP Sent Successfully',
             otp,
         })
-    }
+    }  
     catch(error) {
         console.log(error);
         return res.status(500).json({
@@ -122,7 +121,7 @@ exports.signup = async (req, res) => {
         //get data
         const { FirstName, LastName, collegeRegno, password, dob, phoneNumber, batchYear, company, gender, email} = req.body;
 
-
+        console.log(req.body);
     //     const { path } = req.file; // Assuming the user's profile picture is uploaded as a file
 
     //   // Upload profile picture to Cloudinary
@@ -157,9 +156,8 @@ exports.signup = async (req, res) => {
             email
         });
 
-        console.log("abcd ",user._id)
+        
         // Dynamically create collection for the batch year if not present
-
         const collectionName = `students_${batchYear}`;
         const collections = await mongoose.connection.db.collections();
         const collectionExists = collections.some(collection => collection.collectionName === collectionName);
@@ -168,65 +166,11 @@ exports.signup = async (req, res) => {
         }
 
         // Insert the user into the appropriate collection
-
         await mongoose.connection.db.collection(collectionName).insertOne(user.toObject());
         const commonUser = await CommonUsers.create({
             email,
             batchYear
           });
-
-
-        
-        // Group creation 
-
-        // const groupname= `students_${batchYear}`;
-        
-
-        // if(!isGroupExists){
-            //     const data = { [user._id]: groupname };
-            
-            //     console.log("object>> ",data)
-            
-            //     console.log(user.id);
-            // }else{
-                
-                // }
-                
-                const groupname = `students_${batchYear}`;
-                const isGroupExists = await group.findOne({GroupName:groupname});
-
-   
-    try {
-        if (!isGroupExists) {
-            const newGroup = await group.create({ GroupName: groupname, members: [user._id] });
-            console.log("New group created:", newGroup);
-        } else {
-            const existingGroup = await group.findOne({ GroupName: groupname });
-        
-            if (existingGroup) {
-                // Check if the user is already a member of the group
-                if (!existingGroup.members.includes(user._id)) {
-                    existingGroup.members.push(user._id);
-                    await existingGroup.save();
-                    console.log("User added to existing group:", existingGroup);
-                } else {
-                    console.log("User is already a member of the group.");
-                }
-            } else {
-                console.log("Group not found.");
-            }
-        }
-  } catch (error) {
-    console.error("Error:", error);
-  }
-
-
-
-
-
-
-
-
 
         return res.status(200).json({
             success: true,
@@ -270,7 +214,7 @@ exports.login = async (req, res) => {
             });
         }
 
-         //  Verify password
+        // Verify password
         if (await bcrypt.compare(password, user.password)) {
             // Password match
 
@@ -308,7 +252,8 @@ exports.login = async (req, res) => {
 
             // Set cookie options
             const options = {
-                expires: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000),
+                expires: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),
+                httpOnly: false,
             };
 
             // Save user data token in cookies
@@ -340,6 +285,28 @@ exports.login = async (req, res) => {
 // logout
 exports.logout = async (req, res) => {
     try {      
+        // Clear the cookie containing the JWT token
+        res.clearCookie("babbarCookie");
+
+        return res.status(200).json({
+            success: true,
+            message: 'User Logged out successfully',
+        });
+    } catch(error) {
+        console.error(error);
+        return res.status(500).json({
+            success: false,
+            message: 'Login Failure',
+        });
+    }
+};
+
+
+
+
+// logout
+exports.logout = async (req, res) => {
+    try {
         // Clear the cookie containing the JWT token
         res.clearCookie("babbarCookie");
 
