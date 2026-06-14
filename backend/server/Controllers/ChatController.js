@@ -18,9 +18,10 @@ const createChat = async (req, res) => {
         // }
 
         
-        const newChat = new ChatModel({
+        const newChat = new ChatModel
+        ({
             members: [senderId, receiverId]
-        });
+         });
 
         const result = await newChat.save();
         res.status(200).json(result);

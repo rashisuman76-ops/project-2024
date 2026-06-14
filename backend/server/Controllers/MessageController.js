@@ -18,7 +18,7 @@ const addMessage=async(req,res)=>{
     }
 }
 
-//GRoup add message
+//GROUP add message
 
 const addGroupMessage=async(req,res)=>{
     try {

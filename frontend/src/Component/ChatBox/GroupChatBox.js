@@ -92,9 +92,6 @@
 
 // export default GroupChatBox;
 
-import React, { useState, useEffect } from 'react';
-import { io } from 'socket.io-client';
-import axios from 'axios';
 
 // const GroupChatBox = ({ group, closeGroupChat, curruser }) => {
 //   const [message, setMessage] = useState('');
@@ -207,6 +204,9 @@ import axios from 'axios';
 
 // export default GroupChatBox;
 
+import React, { useState, useEffect } from 'react';
+import { io } from 'socket.io-client';
+import axios from 'axios';
 
 const GroupChatBox = ({ group, closeGroupChat, curruser }) => {
     const [message, setMessage] = useState('');

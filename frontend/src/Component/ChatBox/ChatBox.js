@@ -13,8 +13,7 @@ const ChatBox = ({chat,currentUser,setSendMessage,recieveMessage}) => {
 
     
     
-    //fetching data for header
-
+    // Fetching data for header
     useEffect(()=>{
         const userId = chat?.members?.find(id => id !== currentUser);
 
